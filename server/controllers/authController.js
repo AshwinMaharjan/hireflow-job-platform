@@ -43,7 +43,8 @@ const registerUser = async (req, res) => {
       verificationTokenExpires: Date.now() + 15 * 60 * 1000,
     });
 
-    const verificationUrl = `http://localhost:5173/verify-email/${verificationToken}`;
+    const clientUrl = (process.env.CLIENT_URL || "http://localhost:5173").split(",")[0].trim().replace(/\/+$/, "");
+    const verificationUrl = `${clientUrl}/verify-email/${verificationToken}`;
 
     await sendEmail({
       to: user.email,

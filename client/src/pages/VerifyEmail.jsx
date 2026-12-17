@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import Footer from "../components/home/Footer";
+import { API_BASE } from "../config";
 
 const VerifyEmail = () => {
   const { token } = useParams();
@@ -30,7 +31,7 @@ const VerifyEmail = () => {
     const verifyEmail = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/auth/verify-email/${token}`
+          `${API_BASE}/auth/verify-email/${token}`
         );
 
         const data = await response.json();

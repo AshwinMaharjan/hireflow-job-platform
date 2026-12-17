@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
+import { API_BASE } from "../config";
 import {
   ArrowLeft,
   Briefcase,
@@ -75,7 +76,7 @@ const EditJob = () => {
       setLoadError("");
 
       const res = await axios.get(
-        `http://localhost:5000/api/jobs/${jobId}`,
+        `${API_BASE}/jobs/${jobId}`,
         authHeaders(),
       );
 
@@ -194,7 +195,7 @@ const EditJob = () => {
       };
 
       await axios.put(
-        `http://localhost:5000/api/jobs/${jobId}`,
+        `${API_BASE}/jobs/${jobId}`,
         payload,
         authHeaders(),
       );

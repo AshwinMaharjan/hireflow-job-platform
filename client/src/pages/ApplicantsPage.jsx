@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
+import { API_BASE } from "../config";
 import {
   FileText,
   Mail,
@@ -17,7 +18,7 @@ import {
   ArrowUpDown,
 } from "lucide-react";
 
-const API_BASE = "http://localhost:5000/api";
+
 
 
 const statusBadge = {

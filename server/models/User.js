@@ -15,7 +15,6 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-
     password: {
       type: String,
       required: true,
@@ -25,12 +24,12 @@ const userSchema = new mongoose.Schema(
       default: false,
     },
     verificationToken: {
-    type: String,
-},
+      type: String,
+    },
 
-verificationTokenExpires: {
-    type: Date,
-},
+    verificationTokenExpires: {
+      type: Date,
+    },
     role: {
       type: String,
       enum: ["candidate", "recruiter"],

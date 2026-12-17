@@ -5,7 +5,8 @@ let io;
 const initSocket = (server) => {
   io = new Server(server, {
     cors: {
-      origin: "http://localhost:5173",
+      // Frontend address(es) allowed to connect. Online: set CLIENT_URL on Render.
+      origin: (process.env.CLIENT_URL || "http://localhost:5173").split(",").map((u) => u.trim().replace(/\/+$/, "")),
       methods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
     },
   });

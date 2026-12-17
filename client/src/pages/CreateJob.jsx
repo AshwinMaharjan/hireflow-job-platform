@@ -19,6 +19,7 @@ import {
   Eye,
 } from "lucide-react";
 import Footer from "../components/home/Footer";
+import { API_BASE } from "../config";
 
 const EMPLOYMENT_TYPES = [
   "Full-Time",
@@ -135,7 +136,7 @@ const CreateJob = () => {
         skills,
       };
 
-      await axios.post("http://localhost:5000/api/jobs", payload, {
+      await axios.post(`${API_BASE}/jobs`, payload, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
